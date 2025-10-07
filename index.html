@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Painel de Conversas – Cacto AI</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">🌵</div>
+        <div class="title">
+          <h1>Painel de Conversas – Cacto AI</h1>
+          <p class="subtitle">Visualize conversas reais do WhatsApp via n8n</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline" id="btnVerLogs">Ver Logs</button>
+        <button class="btn btn-outline" id="btnCopiar">Copiar Markdown</button>
+        <button class="btn btn-outline" id="btnBaixar">Baixar</button>
+        <button class="btn btn-primary" id="btnSalvarDrive">Salvar no Drive</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="controls">
+        <label for="sessionId" class="sr-only">session_id</label>
+        <input id="sessionId" class="input" type="text" placeholder="Digite o session_id ou número do cliente" />
+
+        <div class="buttons">
+          <button id="btnLoad" class="btn primary">Carregar conversa</button>
+          <button id="btnRefresh" class="btn">Atualizar</button>
+          <button id="btnClear" class="btn danger">Limpar</button>
+        </div>
+
+        <div id="status" class="status" aria-live="polite"></div>
+      </section>
+
+      <section id="messages" class="messages" aria-live="polite" aria-label="Mensagens da conversa"></section>
+    </main>
+
+    <footer class="footer">
+      <span>Feito com 🌵 Cacto AI</span>
+    </footer>
+
+    <!-- Modal de Logs -->
+    <div id="modalLogs" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title">Logs de Ferramentas</h2>
+          <button id="fecharModal" class="btn btn-outline">Fechar</button>
+        </div>
+        <div id="conteudoLogs" class="logs-area" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+  </html>

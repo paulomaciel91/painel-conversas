@@ -1,0 +1,36 @@
+*** Begin Patch
+*** Update File: script.js
+@@
+     function escapeHtml(str) {
+       return String(str)
+         .replace(/&/g, '&amp;')
+         .replace(/</g, '&lt;')
+         .replace(/>/g, '&gt;')
+         .replace(/\"/g, '&quot;')
+         .replace(/'/g, '&#039;');
+     }
++
++    // Formatação estilo WhatsApp: *negrito*, _itálico_, ~riscado~
++    function formatarWhatsApp(texto) {
++      return String(texto)
++        .replace(/\*(.*?)\*/g, '<b>$1</b>')
++        .replace(/_(.*?)_/g, '<i>$1</i>')
++        .replace(/~(.*?)~/g, '<s>$1</s>');
++    }
+@@
+-    function addBubble(who, text) {
++    function addBubble(who, text) {
+       const bubbles = $('#bubbles');
+       if (!bubbles) return;
+       const el = document.createElement('div');
+       const role = who === 'user' ? 'me' : who === 'agent' ? 'agent' : 'system';
+       el.className = `bubble ${role}`;
+-      el.innerHTML = `<div>${escapeHtml(text)}</div><div class="time">${timeStr(Date.now())}</div>`;
++      const seguro = escapeHtml(text);
++      const html = formatarWhatsApp(seguro);
++      el.innerHTML = `<div>${html}</div><div class="time">${timeStr(Date.now())}</div>`;
+       bubbles.appendChild(el);
+       const chat = $('#chat');
+       if (chat) chat.scrollTop = chat.scrollHeight;
+     }
+*** End Patch
